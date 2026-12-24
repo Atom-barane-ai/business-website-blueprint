@@ -15,9 +15,9 @@ const FRUIT_ICONS: Record<string, string> = {
 export function DashboardShipments({ bookings }: { bookings: Booking[] }) {
   const delays = new Map(delayAlerts(bookings).map((alert) => [alert.booking.ref, alert.days]));
   return (
-    <section aria-labelledby="shipments-heading" className="min-w-0 rounded-3xl border border-border bg-card p-5 shadow-card sm:p-7">
-      <div className="mb-5 flex items-center justify-between gap-3">
-        <h2 id="shipments-heading" className="text-xl font-semibold">Shipments on the way</h2>
+    <section aria-labelledby="shipments-heading" className="min-w-0 rounded-3xl border border-border bg-card p-5 shadow-card sm:p-6">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 id="shipments-heading" className="text-lg font-semibold">Shipments on the way</h2>
         <Link to="/bookings" className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium text-primary">View all<ArrowRight className="size-4" aria-hidden /></Link>
       </div>
       {bookings.length ? <ul className="space-y-3">{bookings.map((booking) => {
@@ -27,11 +27,11 @@ export function DashboardShipments({ bookings }: { bookings: Booking[] }) {
         const progress = ((stage + 1) / stages.length) * 100;
         return (
           <li key={booking.ref}>
-            <Link to="/bookings/$ref" params={{ ref: booking.ref }} aria-label={`Open shipment ${booking.ref}`} className={`block rounded-[20px] border p-4 transition-colors sm:p-[18px] ${days ? "border-destructive/25 bg-destructive/[0.02] hover:bg-destructive/5" : "border-border hover:bg-muted/30"}`}>
+            <Link to="/bookings/$ref" params={{ ref: booking.ref }} aria-label={`Open shipment ${booking.ref}`} className={`block rounded-[18px] border p-4 transition-colors ${days ? "border-destructive/25 bg-destructive/[0.02] hover:bg-destructive/5" : "border-border hover:bg-muted/30"}`}>
               <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
                 <div className="min-w-0">
                   <p className="font-mono text-sm font-semibold text-foreground">{booking.ref}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-foreground">{portName(booking.sailing.pol)} → {portName(booking.sailing.pod)} · <span aria-hidden>{FRUIT_ICONS[booking.cargo.commodity] ?? "📦"}</span> {booking.cargo.commodity}</p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-foreground">{portName(booking.sailing.pol)} → {portName(booking.sailing.pod)} · <span aria-hidden>{FRUIT_ICONS[booking.cargo.commodity] ?? "📦"}</span> {booking.cargo.commodity}</p>
                 </div>
                 <div className="flex shrink-0 flex-wrap items-center gap-2">
                   {days ? <span className="rounded-full border border-destructive/20 bg-destructive/10 px-3 py-1 text-xs font-semibold text-destructive">Delayed +{days}d</span> : null}
