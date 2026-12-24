@@ -1,14 +1,13 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Box, CalendarDays, ChevronRight, ClipboardCheck, FileText, Plus, Ship } from "lucide-react";
+import { ArrowRight, Box, CalendarDays, ClipboardCheck, FileText, Plus, Ship } from "lucide-react";
 import { format } from "date-fns";
 import { DashboardAttention, DashboardDelayAlerts } from "@/components/DashboardAttention";
 import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/StatusBadge";
+import { DashboardShipments } from "@/components/DashboardShipments";
 import { portName } from "@/data/ports";
 import { bookingOverview } from "@/lib/overview";
-import { fmtDate, pageHead } from "@/lib/format";
+import { pageHead } from "@/lib/format";
 import { authStore, bookingsStore, draftStore, useStore } from "@/lib/store";
-import { bookingStatus, stagesFor } from "@/lib/tracking";
 
 export const Route = createFileRoute("/_portal/dashboard")({
   head: () => pageHead("Dashboard", "Your reefer shipments, upcoming departures and booking tasks in one place."),
@@ -41,13 +40,7 @@ function Dashboard() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{stats.map(({label,value,icon:Icon,note}) => <section key={label} className="rounded-2xl border border-border bg-card p-5 shadow-card"><div className="flex items-center justify-between"><p className="text-xs font-semibold text-muted-foreground">{label}</p><span className="rounded-xl bg-secondary p-2 text-primary"><Icon className="size-4" aria-hidden /></span></div><p className="mt-3 font-heading text-4xl font-semibold">{value}</p><p className="mt-2 text-[11px] text-muted-foreground">{note}</p></section>)}</div>
       <DashboardAttention bookings={bookings} />
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
-          <div className="flex items-center justify-between gap-3 border-b border-border p-5"><div><h2 className="text-xl font-semibold">Shipment overview</h2><p className="mt-1 text-xs text-muted-foreground">Your latest bookings at a glance</p></div><Link to="/bookings" className="flex min-h-11 items-center gap-1 text-xs font-semibold text-primary">View all<ChevronRight className="size-4" aria-hidden /></Link></div>
-          {bookings.length ? <ul className="divide-y divide-border">{bookings.slice(0,4).map((b) => {
-            const status = bookingStatus(b); const stages = stagesFor(b.sailing.direct); const progress = b.tracking ? ((b.tracking.stage + 1) / stages.length) * 100 : 0;
-            return <li key={b.ref}><Link to="/bookings/$ref" params={{ref:b.ref}} className="block p-5 transition-colors hover:bg-muted/50"><div className="flex flex-wrap items-center justify-between gap-2"><span className="font-mono text-xs font-semibold text-primary">{b.ref}</span><StatusBadge status={status} /></div><p className="mt-3 flex flex-wrap items-center gap-2 text-base font-semibold">{portName(b.sailing.pol)}<ArrowRight className="size-4 text-muted-foreground" aria-hidden />{portName(b.sailing.pod)}</p><p className="mt-1 text-xs text-muted-foreground">{b.cargo.commodity} · {b.quantity} containers · {b.sailing.carrier}</p><div className="mt-4 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{width:`${progress}%`}} /></div><div className="mt-2 flex flex-wrap justify-between gap-2 text-[11px] text-muted-foreground"><span>{b.tracking ? stages[b.tracking.stage] : "Awaiting carrier confirmation"}</span><span>ETA {fmtDate(b.tracking?.latestEta ?? b.sailing.eta)}</span></div></Link></li>;
-          })}</ul> : <p className="p-6 text-sm text-muted-foreground">Your shipments will appear here after your first booking.</p>}
-        </section>
+        <DashboardShipments bookings={active} />
         <div className="space-y-6">
           <section className="rounded-2xl border border-border bg-card p-5 shadow-card"><h2 className="flex items-center gap-2 text-xl font-semibold"><CalendarDays className="size-5 text-primary" aria-hidden />Coming up</h2><div className="mt-4 space-y-4">{upcoming.map((b) => <div key={b.ref} className="flex gap-3"><div className="flex size-12 shrink-0 flex-col items-center justify-center rounded-xl bg-secondary text-primary"><span className="text-[10px] font-semibold uppercase">{format(new Date(b.sailing.etd),"MMM")}</span><span className="font-heading text-xl font-semibold">{format(new Date(b.sailing.etd),"d")}</span></div><div className="min-w-0"><p className="text-sm font-semibold">Departure to {portName(b.sailing.pod)}</p><p className="mt-1 truncate text-xs text-muted-foreground">{b.ref} · {b.sailing.vessel}</p></div></div>)}{!upcoming.length ? <p className="text-sm text-muted-foreground">No upcoming departures.</p> : null}</div></section>
         </div>
