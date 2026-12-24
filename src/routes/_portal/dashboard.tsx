@@ -1,12 +1,12 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Box, CalendarDays, ClipboardCheck, FileText, Plus, Ship } from "lucide-react";
+import { ArrowRight, Box, ClipboardCheck, FileText, Plus, Ship } from "lucide-react";
 import { format } from "date-fns";
 import { DashboardAttention, DashboardDelayAlerts } from "@/components/DashboardAttention";
 import { Button } from "@/components/ui/button";
 import { DashboardShipments } from "@/components/DashboardShipments";
 import { DashboardQuickSearch } from "@/components/DashboardQuickSearch";
 import { DashboardBookingChart } from "@/components/DashboardBookingChart";
-import { portName } from "@/data/ports";
+import { DashboardComingUp } from "@/components/DashboardComingUp";
 import { bookingOverview } from "@/lib/overview";
 import { pageHead } from "@/lib/format";
 import { authStore, bookingsStore, draftStore, useStore } from "@/lib/store";
@@ -22,7 +22,6 @@ function Dashboard() {
   const draft = useStore(draftStore);
   const { active, requested, containers, pending: docs } = bookingOverview(bookings);
   const name = user?.email.split("@")[0]?.split(/[._-]/)[0] || "there";
-  const upcoming = [...bookings].filter((b) => b.sailing.etd >= format(new Date(), "yyyy-MM-dd")).sort((a,b) => a.sailing.etd.localeCompare(b.sailing.etd)).slice(0, 3);
   const stats = [
     { label: "Active shipments", value: active.length, icon: Ship, note: "Confirmed and on the way" },
     { label: "Awaiting confirmation", value: requested.length, icon: ClipboardCheck, note: "Booking requests submitted" },
@@ -40,14 +39,14 @@ function Dashboard() {
         </div>
       </section>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{stats.map(({label,value,icon:Icon,note}) => <section key={label} className="rounded-2xl border border-border bg-card p-5 shadow-card"><div className="flex items-center justify-between"><p className="text-xs font-semibold text-muted-foreground">{label}</p><span className="rounded-xl bg-secondary p-2 text-primary"><Icon className="size-4" aria-hidden /></span></div><p className="mt-3 font-heading text-4xl font-semibold">{value}</p><p className="mt-2 text-[11px] text-muted-foreground">{note}</p></section>)}</div>
-      <DashboardAttention bookings={bookings} />
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2.05fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-6">
+          <DashboardAttention bookings={bookings} />
           <DashboardShipments bookings={active} />
           <DashboardBookingChart />
         </div>
         <div className="min-w-0 space-y-6">
-          <section className="rounded-2xl border border-border bg-card p-5 shadow-card"><h2 className="flex items-center gap-2 text-xl font-semibold"><CalendarDays className="size-5 text-primary" aria-hidden />Coming up</h2><div className="mt-4 space-y-4">{upcoming.map((b) => <div key={b.ref} className="flex gap-3"><div className="flex size-12 shrink-0 flex-col items-center justify-center rounded-xl bg-secondary text-primary"><span className="text-[10px] font-semibold uppercase">{format(new Date(b.sailing.etd),"MMM")}</span><span className="font-heading text-xl font-semibold">{format(new Date(b.sailing.etd),"d")}</span></div><div className="min-w-0"><p className="text-sm font-semibold">Departure to {portName(b.sailing.pod)}</p><p className="mt-1 truncate text-xs text-muted-foreground">{b.ref} · {b.sailing.vessel}</p></div></div>)}{!upcoming.length ? <p className="text-sm text-muted-foreground">No upcoming departures.</p> : null}</div></section>
+          <DashboardComingUp bookings={bookings} />
           <DashboardQuickSearch />
         </div>
       </div>
