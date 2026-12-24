@@ -1,23 +1,27 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useHydrated, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Logo } from "@/components/AppHeader";
+import { pageHead } from "@/lib/format";
+import { authStore, useStore } from "@/lib/store";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => pageHead("Reefer container booking", "Book reefer containers for fruit exports from India and track every shipment."),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const hydrated = useHydrated();
+  const user = useStore(authStore);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (hydrated) void navigate({ to: user ? "/search" : "/login", replace: true });
+  }, [hydrated, user, navigate]);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-background px-4">
+      <Logo />
+      <p className="text-sm text-muted-foreground">Opening the booking portal...</p>
     </div>
   );
 }

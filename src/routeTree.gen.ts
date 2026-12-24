@@ -10,33 +10,203 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PortalRouteImport } from './routes/_portal'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PortalBookRouteImport } from './routes/_portal/book'
+import { Route as PortalProfileRouteImport } from './routes/_portal/profile'
+import { Route as PortalSchedulesRouteImport } from './routes/_portal/schedules'
+import { Route as PortalSearchRouteImport } from './routes/_portal/search'
+import { Route as PortalBookCargoRouteImport } from './routes/_portal/book/cargo'
+import { Route as PortalBookDocumentsRouteImport } from './routes/_portal/book/documents'
+import { Route as PortalBookPriceRouteImport } from './routes/_portal/book/price'
+import { Route as PortalBookReceiverRouteImport } from './routes/_portal/book/receiver'
+import { Route as PortalBookReviewRouteImport } from './routes/_portal/book/review'
+import { Route as PortalBookingsIndexRouteImport } from './routes/_portal/bookings/index'
+import { Route as PortalBookingsRefRouteImport } from './routes/_portal/bookings/$ref'
+import { Route as PortalBookingsRefTrackingRouteImport } from './routes/_portal/bookings/$ref_.tracking'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortalRoute = PortalRouteImport.update({
+  id: '/_portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalBookRoute = PortalBookRouteImport.update({
+  id: '/book',
+  path: '/book',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalProfileRoute = PortalProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalSchedulesRoute = PortalSchedulesRouteImport.update({
+  id: '/schedules',
+  path: '/schedules',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalSearchRoute = PortalSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalBookCargoRoute = PortalBookCargoRouteImport.update({
+  id: '/cargo',
+  path: '/cargo',
+  getParentRoute: () => PortalBookRoute,
+} as any)
+const PortalBookDocumentsRoute = PortalBookDocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => PortalBookRoute,
+} as any)
+const PortalBookPriceRoute = PortalBookPriceRouteImport.update({
+  id: '/price',
+  path: '/price',
+  getParentRoute: () => PortalBookRoute,
+} as any)
+const PortalBookReceiverRoute = PortalBookReceiverRouteImport.update({
+  id: '/receiver',
+  path: '/receiver',
+  getParentRoute: () => PortalBookRoute,
+} as any)
+const PortalBookReviewRoute = PortalBookReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => PortalBookRoute,
+} as any)
+const PortalBookingsIndexRoute = PortalBookingsIndexRouteImport.update({
+  id: '/bookings/',
+  path: '/bookings/',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalBookingsRefRoute = PortalBookingsRefRouteImport.update({
+  id: '/bookings/$ref',
+  path: '/bookings/$ref',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalBookingsRefTrackingRoute =
+  PortalBookingsRefTrackingRouteImport.update({
+    id: '/bookings/$ref_/tracking',
+    path: '/bookings/$ref/tracking',
+    getParentRoute: () => PortalRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/book': typeof PortalBookRouteWithChildren
+  '/profile': typeof PortalProfileRoute
+  '/schedules': typeof PortalSchedulesRoute
+  '/search': typeof PortalSearchRoute
+  '/book/cargo': typeof PortalBookCargoRoute
+  '/book/documents': typeof PortalBookDocumentsRoute
+  '/book/price': typeof PortalBookPriceRoute
+  '/book/receiver': typeof PortalBookReceiverRoute
+  '/book/review': typeof PortalBookReviewRoute
+  '/bookings/$ref': typeof PortalBookingsRefRoute
+  '/bookings/': typeof PortalBookingsIndexRoute
+  '/bookings/$ref/tracking': typeof PortalBookingsRefTrackingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/book': typeof PortalBookRouteWithChildren
+  '/profile': typeof PortalProfileRoute
+  '/schedules': typeof PortalSchedulesRoute
+  '/search': typeof PortalSearchRoute
+  '/book/cargo': typeof PortalBookCargoRoute
+  '/book/documents': typeof PortalBookDocumentsRoute
+  '/book/price': typeof PortalBookPriceRoute
+  '/book/receiver': typeof PortalBookReceiverRoute
+  '/book/review': typeof PortalBookReviewRoute
+  '/bookings/$ref': typeof PortalBookingsRefRoute
+  '/bookings': typeof PortalBookingsIndexRoute
+  '/bookings/$ref/tracking': typeof PortalBookingsRefTrackingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_portal': typeof PortalRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_portal/book': typeof PortalBookRouteWithChildren
+  '/_portal/profile': typeof PortalProfileRoute
+  '/_portal/schedules': typeof PortalSchedulesRoute
+  '/_portal/search': typeof PortalSearchRoute
+  '/_portal/book/cargo': typeof PortalBookCargoRoute
+  '/_portal/book/documents': typeof PortalBookDocumentsRoute
+  '/_portal/book/price': typeof PortalBookPriceRoute
+  '/_portal/book/receiver': typeof PortalBookReceiverRoute
+  '/_portal/book/review': typeof PortalBookReviewRoute
+  '/_portal/bookings/$ref': typeof PortalBookingsRefRoute
+  '/_portal/bookings/': typeof PortalBookingsIndexRoute
+  '/_portal/bookings/$ref_/tracking': typeof PortalBookingsRefTrackingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/book'
+    | '/profile'
+    | '/schedules'
+    | '/search'
+    | '/book/cargo'
+    | '/book/documents'
+    | '/book/price'
+    | '/book/receiver'
+    | '/book/review'
+    | '/bookings/$ref'
+    | '/bookings/'
+    | '/bookings/$ref/tracking'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/book'
+    | '/profile'
+    | '/schedules'
+    | '/search'
+    | '/book/cargo'
+    | '/book/documents'
+    | '/book/price'
+    | '/book/receiver'
+    | '/book/review'
+    | '/bookings/$ref'
+    | '/bookings'
+    | '/bookings/$ref/tracking'
+  id:
+    | '__root__'
+    | '/'
+    | '/_portal'
+    | '/login'
+    | '/_portal/book'
+    | '/_portal/profile'
+    | '/_portal/schedules'
+    | '/_portal/search'
+    | '/_portal/book/cargo'
+    | '/_portal/book/documents'
+    | '/_portal/book/price'
+    | '/_portal/book/receiver'
+    | '/_portal/book/review'
+    | '/_portal/bookings/$ref'
+    | '/_portal/bookings/'
+    | '/_portal/bookings/$ref_/tracking'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PortalRoute: typeof PortalRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +218,154 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_portal': {
+      id: '/_portal'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_portal/book': {
+      id: '/_portal/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof PortalBookRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/profile': {
+      id: '/_portal/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof PortalProfileRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/schedules': {
+      id: '/_portal/schedules'
+      path: '/schedules'
+      fullPath: '/schedules'
+      preLoaderRoute: typeof PortalSchedulesRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/search': {
+      id: '/_portal/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof PortalSearchRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/book/cargo': {
+      id: '/_portal/book/cargo'
+      path: '/cargo'
+      fullPath: '/book/cargo'
+      preLoaderRoute: typeof PortalBookCargoRouteImport
+      parentRoute: typeof PortalBookRoute
+    }
+    '/_portal/book/documents': {
+      id: '/_portal/book/documents'
+      path: '/documents'
+      fullPath: '/book/documents'
+      preLoaderRoute: typeof PortalBookDocumentsRouteImport
+      parentRoute: typeof PortalBookRoute
+    }
+    '/_portal/book/price': {
+      id: '/_portal/book/price'
+      path: '/price'
+      fullPath: '/book/price'
+      preLoaderRoute: typeof PortalBookPriceRouteImport
+      parentRoute: typeof PortalBookRoute
+    }
+    '/_portal/book/receiver': {
+      id: '/_portal/book/receiver'
+      path: '/receiver'
+      fullPath: '/book/receiver'
+      preLoaderRoute: typeof PortalBookReceiverRouteImport
+      parentRoute: typeof PortalBookRoute
+    }
+    '/_portal/book/review': {
+      id: '/_portal/book/review'
+      path: '/review'
+      fullPath: '/book/review'
+      preLoaderRoute: typeof PortalBookReviewRouteImport
+      parentRoute: typeof PortalBookRoute
+    }
+    '/_portal/bookings/': {
+      id: '/_portal/bookings/'
+      path: '/bookings'
+      fullPath: '/bookings/'
+      preLoaderRoute: typeof PortalBookingsIndexRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/bookings/$ref': {
+      id: '/_portal/bookings/$ref'
+      path: '/bookings/$ref'
+      fullPath: '/bookings/$ref'
+      preLoaderRoute: typeof PortalBookingsRefRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/bookings/$ref_/tracking': {
+      id: '/_portal/bookings/$ref_/tracking'
+      path: '/bookings/$ref/tracking'
+      fullPath: '/bookings/$ref/tracking'
+      preLoaderRoute: typeof PortalBookingsRefTrackingRouteImport
+      parentRoute: typeof PortalRoute
+    }
   }
 }
 
+interface PortalBookRouteChildren {
+  PortalBookCargoRoute: typeof PortalBookCargoRoute
+  PortalBookDocumentsRoute: typeof PortalBookDocumentsRoute
+  PortalBookPriceRoute: typeof PortalBookPriceRoute
+  PortalBookReceiverRoute: typeof PortalBookReceiverRoute
+  PortalBookReviewRoute: typeof PortalBookReviewRoute
+}
+
+const PortalBookRouteChildren: PortalBookRouteChildren = {
+  PortalBookCargoRoute: PortalBookCargoRoute,
+  PortalBookDocumentsRoute: PortalBookDocumentsRoute,
+  PortalBookPriceRoute: PortalBookPriceRoute,
+  PortalBookReceiverRoute: PortalBookReceiverRoute,
+  PortalBookReviewRoute: PortalBookReviewRoute,
+}
+
+const PortalBookRouteWithChildren = PortalBookRoute._addFileChildren(
+  PortalBookRouteChildren,
+)
+
+interface PortalRouteChildren {
+  PortalBookRoute: typeof PortalBookRouteWithChildren
+  PortalProfileRoute: typeof PortalProfileRoute
+  PortalSchedulesRoute: typeof PortalSchedulesRoute
+  PortalSearchRoute: typeof PortalSearchRoute
+  PortalBookingsRefRoute: typeof PortalBookingsRefRoute
+  PortalBookingsIndexRoute: typeof PortalBookingsIndexRoute
+  PortalBookingsRefTrackingRoute: typeof PortalBookingsRefTrackingRoute
+}
+
+const PortalRouteChildren: PortalRouteChildren = {
+  PortalBookRoute: PortalBookRouteWithChildren,
+  PortalProfileRoute: PortalProfileRoute,
+  PortalSchedulesRoute: PortalSchedulesRoute,
+  PortalSearchRoute: PortalSearchRoute,
+  PortalBookingsRefRoute: PortalBookingsRefRoute,
+  PortalBookingsIndexRoute: PortalBookingsIndexRoute,
+  PortalBookingsRefTrackingRoute: PortalBookingsRefTrackingRoute,
+}
+
+const PortalRouteWithChildren =
+  PortalRoute._addFileChildren(PortalRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PortalRoute: PortalRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
