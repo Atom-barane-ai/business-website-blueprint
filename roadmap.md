@@ -1,5 +1,4 @@
 # Current work
-- [x] Refine shared styling, navigation and smooth interactions.
-- [x] Improve search, booking layouts and login clarity.
-- [x] Add a dashboard using existing demo bookings (current scope choice).
-- [x] Verify desktop and 375px screens, tests and typecheck.
+- [x] Add dismissible dashboard delay alerts based on shipment ETAs.
+- [x] Match the attention panel to the reference with separate document and confirmation tasks.
+- [x] Test alert rules, dashboard links, dismissal and mobile layout.
