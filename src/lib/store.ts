@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { buildSampleBookings } from "@/data/sampleBookings";
+import { buildSampleBookings, upgradeSampleDelay } from "@/data/sampleBookings";
 import { SAVED_RECEIVERS } from "@/data/savedReceivers";
 import type { Booking, CargoForm, Documents, Draft, ReceiverForm, SearchForm, User } from "./types";
 
@@ -12,7 +12,7 @@ interface Store<T> {
 }
 
 /** A value kept in localStorage. It is read in the browser only; the server renders `fallback`. */
-function createStore<T>(key: string, fallback: T, seed?: () => T): Store<T> {
+function createStore<T>(key: string, fallback: T, seed?: () => T, upgrade?: (value: T) => T): Store<T> {
   let cache = fallback;
   let loaded = false;
   const listeners = new Set<() => void>();
@@ -30,7 +30,13 @@ function createStore<T>(key: string, fallback: T, seed?: () => T): Store<T> {
       loaded = true;
       try {
         const raw = window.localStorage.getItem(key);
-        if (raw !== null) cache = JSON.parse(raw) as T;
+        if (raw !== null) {
+          cache = JSON.parse(raw) as T;
+          if (upgrade) {
+            cache = upgrade(cache);
+            write(cache);
+          }
+        }
         else if (seed) {
           cache = seed();
           write(cache);
@@ -90,7 +96,7 @@ const NO_RECEIVERS: ReceiverForm[] = [];
 export const authStore = createStore<User | null>("freshreefer.user", null);
 export const searchStore = createStore<SearchForm>("freshreefer.search", EMPTY_SEARCH);
 export const draftStore = createStore<Draft | null>("freshreefer.draft", null);
-export const bookingsStore = createStore<Booking[]>("freshreefer.bookings", NO_BOOKINGS, () => buildSampleBookings(new Date()));
+export const bookingsStore = createStore<Booking[]>("freshreefer.bookings", NO_BOOKINGS, () => buildSampleBookings(new Date()), upgradeSampleDelay);
 export const receiversStore = createStore<ReceiverForm[]>("freshreefer.receivers", NO_RECEIVERS, () => SAVED_RECEIVERS);
 
 export function updateDraft(patch: Partial<Draft>) {

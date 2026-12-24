@@ -1,5 +1,5 @@
 import { addDays } from "date-fns";
-import { toISO } from "@/lib/format";
+import { addDaysISO, toISO } from "@/lib/format";
 import { stagesFor } from "@/lib/tracking";
 import type { Booking, Documents, Sailing } from "@/lib/types";
 import { SAVED_RECEIVERS } from "./savedReceivers";
@@ -56,7 +56,7 @@ export function buildSampleBookings(today: Date): Booking[] {
       cargo: { commodity: "Banana", packaging: "Cartons", packages: "1080", netWeight: "19600", grossWeight: "21400", temperature: "13.5", ventilation: "25 CBM/h", remarks: "Controlled atmosphere not required." },
       receiver: rotterdam,
       documents: docs(true),
-      tracking: { stage: stagesFor(false).indexOf("Departed"), containerNumber: "MRDU 482913 7", latestEta: inTransit.eta },
+      tracking: { stage: stagesFor(false).indexOf("Departed"), containerNumber: "MRDU 482913 7", latestEta: addDaysISO(inTransit.eta, 2) },
     },
     {
       ref: "FR-2411-0412",
@@ -71,4 +71,13 @@ export function buildSampleBookings(today: Date): Booking[] {
       tracking: { stage: stagesFor(true).length - 1, containerNumber: "ISSU 305128 4", latestEta: delivered.eta },
     },
   ];
+}
+
+/** Update only the unchanged legacy demo shipment; keep visitor-created bookings and tracking edits. */
+export function upgradeSampleDelay(bookings: Booking[]): Booking[] {
+  return bookings.map((booking) => {
+    const tracking = booking.tracking;
+    if (booking.ref !== "FR-2412-0871" || !tracking || tracking.containerNumber !== "MRDU 482913 7" || tracking.stage !== stagesFor(false).indexOf("Departed") || tracking.latestEta !== booking.sailing.eta) return booking;
+    return { ...booking, tracking: { ...tracking, latestEta: addDaysISO(booking.sailing.eta, 2) } };
+  });
 }
