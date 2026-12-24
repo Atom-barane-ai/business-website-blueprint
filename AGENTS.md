@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Interface assets
+- Keep the reference font files as CDN asset pointers in src/assets and reference their URLs in src/styles.css; this avoids relative font URL failures in the bundled stylesheet.

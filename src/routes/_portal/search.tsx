@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { format, parseISO, startOfDay } from "date-fns";
-import { CalendarIcon, Search } from "lucide-react";
+import { ArrowRight, CalendarIcon, CheckCircle2, Search, Ship, Snowflake } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Field, PageHeading, SelectField, controlClass } from "@/components/fields";
 import { Button } from "@/components/ui/button";
@@ -37,10 +37,13 @@ function SearchPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div>
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">New booking · Find your sailing</p>
       <PageHeading title="Book a reefer container" description="Tell us where your fruit is going and when it will be ready." />
-      <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-border bg-card p-4 shadow-card sm:p-6">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-border bg-card p-5 shadow-card sm:p-8">
+        <div className="mb-6 flex items-center gap-3 border-b border-border pb-5"><span className="rounded-xl bg-secondary p-3 text-primary"><Ship className="size-5" aria-hidden /></span><div><h2 className="text-xl font-semibold">Shipment route</h2><p className="mt-1 text-xs text-muted-foreground">Choose your ports and cargo-ready date.</p></div></div>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <SelectField id="pol" label="Port of loading (POL)" value={form.pol} onChange={(pol) => searchStore.set({ ...form, pol })} options={polOptions} placeholder="Choose a port" error={errors.pol} />
           <SelectField id="pod" label="Port of discharge (POD)" value={form.pod} onChange={(pod) => searchStore.set({ ...form, pod })} options={podOptions} placeholder="Choose a port" error={errors.pod} />
           <SelectField
@@ -81,11 +84,16 @@ function SearchPage() {
             </Popover>
           </Field>
         </div>
-        <Button type="submit" variant="action" size="tap" className="mt-6 w-full">
+        <Button type="submit" variant="action" size="tap" className="mt-8 w-full sm:w-auto">
           <Search aria-hidden />
-          Search schedules
+          Search schedules<ArrowRight aria-hidden />
         </Button>
       </form>
+      <aside className="space-y-5">
+        <section className="rounded-2xl border border-border bg-card p-6 shadow-card"><p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">A simpler export journey</p><h2 className="mt-3 text-xl font-semibold">Fresh cargo. Clear choices.</h2><ul className="mt-5 space-y-5">{["Compare sailings and indicative rates", "Set the right reefer temperature", "Track each milestone after confirmation"].map((text) => <li key={text} className="flex gap-3 text-sm leading-relaxed"><CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />{text}</li>)}</ul></section>
+        <section className="rounded-2xl bg-secondary p-6"><Snowflake className="size-6 text-primary" aria-hidden /><h2 className="mt-3 text-lg font-semibold text-primary">Good to know</h2><p className="mt-2 text-sm leading-relaxed text-secondary-foreground">Your cargo must be ready before the port cut-off. We show sailings that match your selected date.</p><p className="mt-4 border-t border-primary/10 pt-4 text-xs leading-relaxed text-muted-foreground">This is a demo. Schedules and rates are illustrative, not live carrier offers.</p></section>
+      </aside>
+      </div>
     </div>
   );
 }

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PortalRouteImport } from './routes/_portal'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PortalBookRouteImport } from './routes/_portal/book'
+import { Route as PortalDashboardRouteImport } from './routes/_portal/dashboard'
 import { Route as PortalProfileRouteImport } from './routes/_portal/profile'
 import { Route as PortalSchedulesRouteImport } from './routes/_portal/schedules'
 import { Route as PortalSearchRouteImport } from './routes/_portal/search'
@@ -42,6 +43,11 @@ const LoginRoute = LoginRouteImport.update({
 const PortalBookRoute = PortalBookRouteImport.update({
   id: '/book',
   path: '/book',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalDashboardRoute = PortalDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => PortalRoute,
 } as any)
 const PortalProfileRoute = PortalProfileRouteImport.update({
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/book': typeof PortalBookRouteWithChildren
+  '/dashboard': typeof PortalDashboardRoute
   '/profile': typeof PortalProfileRoute
   '/schedules': typeof PortalSchedulesRoute
   '/search': typeof PortalSearchRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/book': typeof PortalBookRouteWithChildren
+  '/dashboard': typeof PortalDashboardRoute
   '/profile': typeof PortalProfileRoute
   '/schedules': typeof PortalSchedulesRoute
   '/search': typeof PortalSearchRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/_portal': typeof PortalRouteWithChildren
   '/login': typeof LoginRoute
   '/_portal/book': typeof PortalBookRouteWithChildren
+  '/_portal/dashboard': typeof PortalDashboardRoute
   '/_portal/profile': typeof PortalProfileRoute
   '/_portal/schedules': typeof PortalSchedulesRoute
   '/_portal/search': typeof PortalSearchRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/book'
+    | '/dashboard'
     | '/profile'
     | '/schedules'
     | '/search'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/book'
+    | '/dashboard'
     | '/profile'
     | '/schedules'
     | '/search'
@@ -190,6 +201,7 @@ export interface FileRouteTypes {
     | '/_portal'
     | '/login'
     | '/_portal/book'
+    | '/_portal/dashboard'
     | '/_portal/profile'
     | '/_portal/schedules'
     | '/_portal/search'
@@ -237,6 +249,13 @@ declare module '@tanstack/react-router' {
       path: '/book'
       fullPath: '/book'
       preLoaderRoute: typeof PortalBookRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/dashboard': {
+      id: '/_portal/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof PortalDashboardRouteImport
       parentRoute: typeof PortalRoute
     }
     '/_portal/profile': {
@@ -341,6 +360,7 @@ const PortalBookRouteWithChildren = PortalBookRoute._addFileChildren(
 
 interface PortalRouteChildren {
   PortalBookRoute: typeof PortalBookRouteWithChildren
+  PortalDashboardRoute: typeof PortalDashboardRoute
   PortalProfileRoute: typeof PortalProfileRoute
   PortalSchedulesRoute: typeof PortalSchedulesRoute
   PortalSearchRoute: typeof PortalSearchRoute
@@ -351,6 +371,7 @@ interface PortalRouteChildren {
 
 const PortalRouteChildren: PortalRouteChildren = {
   PortalBookRoute: PortalBookRouteWithChildren,
+  PortalDashboardRoute: PortalDashboardRoute,
   PortalProfileRoute: PortalProfileRoute,
   PortalSchedulesRoute: PortalSchedulesRoute,
   PortalSearchRoute: PortalSearchRoute,

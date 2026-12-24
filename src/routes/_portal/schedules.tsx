@@ -76,7 +76,7 @@ function SchedulesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-4xl">
       <PageHeading title={`${portName(pol)} to ${portName(pod)}`} description={`${movementLabel(movement)}, cargo ready ${fmtDate(date)}`} />
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div role="group" aria-label="Sort sailings" className="grid grid-cols-3 gap-1 rounded-xl bg-muted p-1">

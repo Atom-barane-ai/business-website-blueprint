@@ -9,6 +9,9 @@
 @source "../src";
 @import "tw-animate-css";
 
+
+
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -82,13 +85,21 @@
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
   --shadow-card: var(--shadow-card);
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+  --color-canvas: var(--canvas);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-ink: var(--brand-ink);
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   --radius: 0.75rem;
+  --canvas: oklch(0.978 0.005 240);
+  --brand-deep: oklch(0.29 0.065 158);
+  --brand-ink: oklch(0.985 0.01 150);
   --background: oklch(1 0 0);
-  --foreground: oklch(0.21 0.03 160);
+  --foreground: oklch(0.24 0.025 250);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.21 0.03 160);
   --popover: var(--card);
@@ -98,17 +109,17 @@
   --secondary: oklch(0.965 0.018 155);
   --secondary-foreground: oklch(0.3 0.07 158);
   --muted: oklch(0.968 0.008 155);
-  --muted-foreground: oklch(0.47 0.025 160);
+  --muted-foreground: oklch(0.48 0.025 250);
   --accent: oklch(0.95 0.03 155);
   --accent-foreground: oklch(0.28 0.07 158);
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.985 0.005 30);
-  --border: oklch(0.91 0.015 155);
-  --input: oklch(0.86 0.02 155);
+  --border: oklch(0.92 0.008 240);
+  --input: oklch(0.86 0.012 240);
   --ring: oklch(0.5 0.1 158);
-  --action: oklch(0.74 0.17 55);
-  --action-hover: oklch(0.69 0.175 52);
-  --action-foreground: oklch(0.22 0.05 50);
+  --action: oklch(0.60 0.18 45);
+  --action-hover: oklch(0.55 0.18 43);
+  --action-foreground: oklch(0.99 0 0);
   --success: oklch(0.94 0.05 155);
   --success-foreground: oklch(0.33 0.09 158);
   --warning: oklch(0.95 0.06 85);
@@ -133,6 +144,7 @@
 
 .dark {
   color-scheme: dark;
+  --canvas: oklch(0.16 0.02 250);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -179,3 +191,28 @@
     overflow-x: hidden;
   }
 }
+
+@layer base {
+  h1, h2, h3 { font-family: var(--font-heading); letter-spacing: -0.025em; }
+  button, a, input, [role="combobox"] { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@utility page-enter { animation: page-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@utility interactive-card {
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  &:hover { border-color: color-mix(in oklch, var(--primary) 35%, var(--border)); box-shadow: var(--shadow-card); transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@font-face { font-family: "Outfit Variable"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/__l5e/assets-v1/9ece966a-af3d-4d3c-858b-d8535576bec0/outfit.woff2") format("woff2"); }
+
+@font-face { font-family: "Plus Jakarta Sans Variable"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/__l5e/assets-v1/c76c20e6-29eb-48ff-9a88-000b298e2d66/plus-jakarta-sans.woff2") format("woff2"); }
+
+@font-face { font-family: "JetBrains Mono Variable"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/__l5e/assets-v1/ddfcbc47-a5e8-4e9b-a81a-ce539e55633c/jetbrains-mono.woff2") format("woff2"); }

@@ -15,7 +15,7 @@ function Index() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (hydrated) void navigate({ to: user ? "/search" : "/login", replace: true });
+    if (hydrated) void navigate({ to: user ? "/dashboard" : "/login", replace: true });
   }, [hydrated, user, navigate]);
 
   return (

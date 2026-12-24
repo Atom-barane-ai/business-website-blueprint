@@ -17,7 +17,7 @@ export function StepIndicator({ pathname }: { pathname: string }) {
   );
   const currentStep = BOOKING_STEPS[current];
   return (
-    <nav aria-label="Booking steps" className="mb-6">
+    <nav aria-label="Booking steps" className="mb-8 rounded-2xl border border-border bg-card p-4 shadow-card sm:p-5">
       <p className="mb-2 text-sm font-semibold text-muted-foreground sm:hidden">
         Step {current + 1} of {BOOKING_STEPS.length}: <span className="text-foreground">{currentStep?.label}</span>
       </p>
@@ -44,7 +44,7 @@ export function StepIndicator({ pathname }: { pathname: string }) {
           );
           return (
             <li key={step.to} aria-current={active ? "step" : undefined} className="min-w-0">
-              <div className={cn("mb-2 h-1.5 rounded-full", done || active ? "bg-primary" : "bg-muted")} />
+              <div className={cn("mb-3 h-1 rounded-full", done || active ? "bg-primary" : "bg-muted")} />
               {done ? (
                 <Link to={step.to} aria-label={`Go back to ${step.label}`} className="flex items-center gap-2 rounded-md">
                   {content}

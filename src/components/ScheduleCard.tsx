@@ -36,7 +36,7 @@ export function SailingRoute({ sailing }: { sailing: Sailing }) {
 
 export function ScheduleCard({ sailing, onSelect }: { sailing: Sailing; onSelect: () => void }) {
   return (
-    <article data-testid="schedule-card" className="rounded-2xl border border-border bg-card p-4 shadow-card sm:p-5">
+    <article data-testid="schedule-card" className="interactive-card rounded-2xl border border-border bg-card p-4 shadow-card sm:p-5">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">

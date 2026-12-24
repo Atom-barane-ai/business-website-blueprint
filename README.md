@@ -1,29 +1,30 @@
-# Welcome to your Lovable project
+# FreshReefer
 
-This project was built with [Lovable](https://lovable.dev).
+A clickable, customer-side reefer booking demo for fruit exporters. All carriers, schedules, rates, receivers and bookings are sample data. No real booking is submitted and no files leave the device.
 
-## Build with Lovable
-
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Run locally
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
 
-## Built with
+## Check
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+```sh
+bun run test --maxWorkers=2
+bun run build
+```
+
+The app uses React, TypeScript, TanStack Start / Router and Tailwind CSS v4. Fonts are self-hosted.
+
+## Try the demo
+
+1. Sign in with any non-empty email and password.
+2. From the dashboard, choose New booking.
+3. Search for a route and a cargo-ready date near today, then select a sailing.
+4. Choose containers, fill cargo and receiver details, and select a filename or Upload later for each document.
+5. Accept the terms and submit the demo booking.
+6. Choose Demo: confirm booking, then Track shipment and Demo: next stage.
+
+The dashboard uses the bookings saved in this browser. No invented historical charts or real-time carrier feeds are included. Drafts, login and bookings persist in localStorage. Use Profile → Demo: reset data to restore samples. Clearing browser storage also resets the demo. Uploads retain filenames only; rates and temperatures are illustrative, not operational guidance.

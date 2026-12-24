@@ -4,7 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
-export const controlClass = "h-12 rounded-lg bg-background text-base md:text-base";
+export const controlClass = "h-12 rounded-xl bg-background text-base transition-[border-color,box-shadow] duration-200 md:text-base";
 
 interface FieldProps {
   label: string;
@@ -103,8 +103,8 @@ export function SelectField({ id, label, value, onChange, options, placeholder, 
 
 export function PageHeading({ title, description }: { title: string; description?: string }) {
   return (
-    <div className="mb-6">
-      <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">{title}</h1>
+    <div className="mb-8">
+      <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{title}</h1>
       {description ? <p className="mt-1.5 text-base text-muted-foreground">{description}</p> : null}
     </div>
   );

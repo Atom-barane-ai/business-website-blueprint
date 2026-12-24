@@ -10,7 +10,8 @@ const STYLES: Record<BookingStatus, string> = {
 
 export function StatusBadge({ status, className }: { status: BookingStatus; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center rounded-full px-3 py-1 text-sm font-bold", STYLES[status], className)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ring-current/10", STYLES[status], className)}>
+      <span className="size-1.5 rounded-full bg-current" aria-hidden />
       {status}
     </span>
   );

@@ -94,9 +94,9 @@ function PricePage() {
           {price.localLines.map((line) => (
             <Row key={line.label} label={line.label} value={fmtMoney(line.amount, price.currency)} sub />
           ))}
-          <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3">
-            <dt className="text-lg font-extrabold text-foreground">Total</dt>
-            <dd data-testid="price-total" className="text-2xl font-extrabold text-primary">
+          <div className="flex items-baseline justify-between gap-4 rounded-xl bg-brand-deep p-4 text-brand-ink">
+            <dt className="text-lg font-extrabold text-brand-ink">Total</dt>
+            <dd data-testid="price-total" className="font-heading text-3xl font-semibold text-brand-ink">
               {fmtMoney(price.total, price.currency)}
             </dd>
           </div>

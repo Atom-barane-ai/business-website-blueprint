@@ -32,7 +32,7 @@ function BookingsPage() {
 
   return (
     <div>
-      <PageHeading title="My Bookings" description="Open a booking to see its details and tracking." />
+      <div className="mb-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-start"><PageHeading title="My Bookings" description="Open a booking to see its details and tracking." /><Button asChild variant="action" size="tap"><Link to="/search">New booking</Link></Button></div>
 
       <div role="group" aria-label="Filter by status" className="mb-5 flex flex-wrap gap-2">
         {filters.map((filter) => {
@@ -70,7 +70,7 @@ function BookingsPage() {
               <li key={booking.ref}>
                 <Link to="/bookings/$ref" params={{ ref: booking.ref }} className="block rounded-2xl border border-border bg-card p-4 shadow-card">
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-                    <p className="truncate text-base font-extrabold text-foreground">{booking.ref}</p>
+                    <p className="truncate font-mono text-sm font-semibold text-foreground">{booking.ref}</p>
                     <StatusBadge status={rowStatus} />
                   </div>
                   <p className="mt-2 text-base font-semibold text-foreground">
@@ -99,8 +99,8 @@ function BookingsPage() {
               </thead>
               <tbody>
                 {rows.map(({ booking, status: rowStatus }) => (
-                  <tr key={booking.ref} className="border-t border-border">
-                    <td className="px-5 py-4 font-extrabold text-foreground">{booking.ref}</td>
+                  <tr key={booking.ref} className="border-t border-border transition-colors hover:bg-muted/50">
+                    <td className="px-5 py-4 font-mono text-xs font-semibold text-primary">{booking.ref}</td>
                     <td className="px-5 py-4">
                       {portName(booking.sailing.pol)} to {portName(booking.sailing.pod)}
                     </td>
